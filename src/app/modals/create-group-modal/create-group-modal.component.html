@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Create New Group</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="create-group-content">
+  <form (ngSubmit)="createGroup()">
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Group Name *</ion-label>
+        <ion-input
+          [(ngModel)]="groupName"
+          name="groupName"
+          placeholder="Enter group name"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Subject *</ion-label>
+        <ion-select
+          [(ngModel)]="groupSubject"
+          name="groupSubject"
+          placeholder="Select subject"
+          required>
+          <ion-select-option *ngFor="let subject of subjects" [value]="subject">
+            {{ subject }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Description</ion-label>
+        <ion-textarea
+          [(ngModel)]="groupDescription"
+          name="groupDescription"
+          placeholder="Describe your study group..."
+          rows="3">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Privacy</ion-label>
+        <ion-select
+          [(ngModel)]="privacy"
+          name="privacy">
+          <ion-select-option value="public">Public - Anyone can join</ion-select-option>
+          <ion-select-option value="private">Private - Invite only</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <div class="create-button-container">
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="!groupName.trim()"
+        color="primary">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Create Group
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

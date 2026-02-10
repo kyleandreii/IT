@@ -1,0 +1,260 @@
+.group-details-content {
+  --background: var(--ion-color-light);
+
+  .group-header {
+    background: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    margin: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    .group-avatar-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .group-info {
+      flex: 1;
+
+      .group-title {
+        margin: 0 0 4px 0;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+      }
+
+      .group-subject {
+        margin: 0 0 8px 0;
+        color: var(--ion-color-medium);
+        font-size: 16px;
+      }
+
+      .group-stats {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+
+        .stat {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 14px;
+          color: var(--ion-color-medium);
+
+          ion-icon {
+            font-size: 16px;
+          }
+        }
+      }
+    }
+
+    .group-privacy {
+      ion-badge {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .group-description {
+    background: white;
+    padding: 16px;
+    margin: 0 16px 16px 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    p {
+      margin: 0;
+      color: var(--ion-color-dark);
+      line-height: 1.5;
+    }
+  }
+
+  .group-segment {
+    margin: 0 16px 16px 16px;
+    --background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .segment-content {
+    padding: 0 16px 16px 16px;
+
+    .activity-section {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      h3 {
+        margin: 0 0 16px 0;
+        color: var(--ion-color-dark);
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      ion-list {
+        background: transparent;
+
+        ion-item {
+          --background: transparent;
+          --inner-padding-end: 0;
+
+          ion-icon {
+            font-size: 20px;
+          }
+
+          ion-label {
+            h3 {
+              margin: 0 0 4px 0;
+              font-size: 16px;
+              font-weight: 500;
+            }
+
+            p {
+              margin: 0;
+              font-size: 14px;
+              color: var(--ion-color-medium);
+            }
+          }
+        }
+      }
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      ion-button {
+        --border-radius: 12px;
+        font-weight: 500;
+      }
+    }
+
+    .notes-list, .discussions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+
+      .note-card, .discussion-card {
+        margin: 0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+        ion-card-content {
+          padding: 16px;
+
+          .note-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .note-icon {
+              width: 40px;
+              height: 40px;
+              background: var(--ion-color-light);
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              ion-icon {
+                font-size: 20px;
+                color: var(--ion-color-primary);
+              }
+            }
+
+            .note-info {
+              flex: 1;
+
+              h3 {
+                margin: 0 0 4px 0;
+                font-size: 16px;
+                font-weight: 500;
+              }
+
+              p {
+                margin: 0;
+                font-size: 14px;
+                color: var(--ion-color-medium);
+              }
+            }
+          }
+        }
+      }
+
+      .discussion-card {
+        ion-card-content {
+          h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            font-weight: 500;
+          }
+
+          .discussion-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--ion-color-medium);
+          }
+        }
+      }
+    }
+
+    .members-list {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      ion-item {
+        --background: transparent;
+        --inner-padding-end: 0;
+
+        .member-avatar {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          color: white;
+          font-size: 18px;
+        }
+
+        ion-label {
+          h3 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            font-weight: 500;
+          }
+
+          p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--ion-color-medium);
+          }
+        }
+      }
+    }
+
+    .add-note-btn, .start-discussion-btn, .invite-members-btn {
+      --border-radius: 12px;
+      font-weight: 500;
+    }
+  }
+}

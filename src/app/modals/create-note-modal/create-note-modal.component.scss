@@ -1,0 +1,32 @@
+.create-note-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+
+  ion-chip {
+    ion-icon {
+      cursor: pointer;
+      margin-left: 4px;
+    }
+  }
+
+  ion-input {
+    --padding-start: 8px;
+    --padding-end: 8px;
+    min-width: 100px;
+  }
+}
+
+.save-note-btn {
+  margin-top: 24px;
+  --border-radius: 8px;
+}

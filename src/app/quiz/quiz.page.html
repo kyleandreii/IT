@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ quizData?.title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeQuiz()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="!showResults">
+    <!-- Progress Bar -->
+    <ion-progress-bar
+      [value]="(currentQuestionIndex + 1) / quizData.questions.length"
+      color="primary">
+    </ion-progress-bar>
+
+    <div class="quiz-container">
+      <div class="question-counter">
+        Question {{ currentQuestionIndex + 1 }} of {{ quizData.questions.length }}
+      </div>
+
+      <div class="question-card">
+        <h2 class="question-text">
+          {{ quizData.questions[currentQuestionIndex].question }}
+        </h2>
+
+        <div class="options-container">
+          <ion-radio-group
+            [(ngModel)]="selectedAnswers[currentQuestionIndex]"
+            (ionChange)="selectAnswer($event.detail.value)">
+            <ion-item *ngFor="let option of quizData.questions[currentQuestionIndex].options; let i = index" lines="none">
+              <ion-label>{{ option }}</ion-label>
+              <ion-radio slot="start" [value]="i"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+        </div>
+      </div>
+
+      <div class="navigation-buttons">
+        <ion-button
+          fill="outline"
+          (click)="previousQuestion()"
+          [disabled]="currentQuestionIndex === 0">
+          <ion-icon name="arrow-back" slot="start"></ion-icon>
+          Previous
+        </ion-button>
+
+        <ion-button
+          (click)="nextQuestion()"
+          [disabled]="selectedAnswers[currentQuestionIndex] === undefined">
+          {{ currentQuestionIndex === quizData.questions.length - 1 ? 'Finish' : 'Next' }}
+          <ion-icon name="arrow-forward" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showResults" class="results-container">
+    <div class="results-card">
+      <div class="score-display">
+        <div class="score-circle" [style.background]="getScoreColor()">
+          <div class="score-number">{{ getScorePercentage() }}%</div>
+          <div class="score-text">{{ score }}/{{ quizData.questions.length }}</div>
+        </div>
+        <h2 class="score-message">{{ getScoreMessage() }}</h2>
+      </div>
+
+      <div class="question-review">
+        <h3>Question Review</h3>
+        <div class="question-item" *ngFor="let question of quizData.questions; let i = index">
+          <div class="question-header">
+            <span class="question-number">Q{{ i + 1 }}</span>
+            <ion-icon
+              [name]="selectedAnswers[i] === question.correctAnswer ? 'checkmark-circle' : 'close-circle'"
+              [color]="selectedAnswers[i] === question.correctAnswer ? 'success' : 'danger'">
+            </ion-icon>
+          </div>
+          <div class="question-text">{{ question.question }}</div>
+          <div class="answer-info">
+            <div class="your-answer" [class.correct]="selectedAnswers[i] === question.correctAnswer">
+              Your answer: {{ question.options[selectedAnswers[i]] || 'Not answered' }}
+            </div>
+            <div class="correct-answer" *ngIf="selectedAnswers[i] !== question.correctAnswer">
+              Correct answer: {{ question.options[question.correctAnswer] }}
+            </div>
+            <div class="explanation" *ngIf="question.explanation">
+              {{ question.explanation }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <ion-button fill="outline" (click)="restartQuiz()">
+          <ion-icon name="refresh" slot="start"></ion-icon>
+          Try Again
+        </ion-button>
+        <ion-button (click)="closeQuiz()">
+          <ion-icon name="checkmark" slot="start"></ion-icon>
+          Done
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

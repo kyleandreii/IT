@@ -1,0 +1,335 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Home</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshData()" class="refresh-btn">
+        <ion-icon name="refresh" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <div class="welcome-content">
+      <div class="greeting">
+        <h1>{{ getTimeBasedGreeting() }}, Bernard!</h1>
+        <p>Ready to continue your study journey?</p>
+      </div>
+      <div class="profile-avatar">
+        <img src="assets/images/profile.jpg" alt="Profile" />
+        <div class="status-indicator online"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Statistics -->
+  <div class="stats-section">
+    <ion-card class="stat-card today">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">2.5h</div>
+          <div class="stat-label">Today</div>
+          <div class="stat-trend positive">+30min</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card weekly">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="calendar"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">14.2h</div>
+          <div class="stat-label">This Week</div>
+          <div class="stat-trend positive">+2.1h</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card notes">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="document"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">156</div>
+          <div class="stat-label">Total Notes</div>
+          <div class="stat-trend positive">+12</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card groups">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">{{ activeGroups.length }}</div>
+          <div class="stat-label">Study Groups</div>
+          <div class="stat-trend">Active</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Quick Actions -->
+  <ion-card class="quick-actions-section">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="flash"></ion-icon>
+        Quick Actions
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="actions-grid">
+        <div class="action-card" (click)="uploadNotes()">
+          <div class="action-icon upload">
+            <ion-icon name="cloud-upload"></ion-icon>
+          </div>
+          <div class="action-info">
+            <h3>Upload Notes</h3>
+            <p>Add new study materials</p>
+          </div>
+        </div>
+
+        <div class="action-card" (click)="createGroup()">
+          <div class="action-icon group">
+            <ion-icon name="people"></ion-icon>
+          </div>
+          <div class="action-info">
+            <h3>New Group</h3>
+            <p>Create study group</p>
+          </div>
+        </div>
+
+        <div class="action-card" (click)="generateQuiz()">
+          <div class="action-icon quiz">
+            <ion-icon name="help-circle"></ion-icon>
+          </div>
+          <div class="action-info">
+            <h3>Generate Quiz</h3>
+            <p>From your notes</p>
+          </div>
+        </div>
+
+        <div class="action-card" (click)="aiAnalysis()">
+          <div class="action-icon ai">
+            <ion-icon name="sparkles"></ion-icon>
+          </div>
+          <div class="action-info">
+            <h3>AI Analysis</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Active Study Groups -->
+  <ion-card class="groups-section">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="people-circle"></ion-icon>
+        Active Study Groups
+      </ion-card-title>
+      <ion-button fill="clear" size="small" (click)="viewAllGroups()">
+        View All
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="groups-list">
+        <div class="group-item" *ngFor="let group of activeGroups" (click)="openGroup(group)">
+          <div class="group-avatar" [style.background]="group.color">
+            {{ group.name.charAt(0) }}
+            <div class="notification-badge" *ngIf="group.notifications && group.notifications > 0">
+              {{ group.notifications }}
+            </div>
+          </div>
+          <div class="group-details">
+            <div class="group-header">
+              <h3 class="group-name">{{ group.name }}</h3>
+              <span class="member-count">
+                <ion-icon name="people"></ion-icon>
+                {{ group.memberCount }}
+              </span>
+            </div>
+            <div class="progress-section">
+              <div class="progress-info">
+                <span class="progress-text">Completion</span>
+                <span class="progress-percent">{{ group.progress }}%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="group.progress"></div>
+              </div>
+            </div>
+            <div class="recent-activity">
+              <ion-icon name="chatbubble" color="tertiary"></ion-icon>
+              <span class="activity-text">{{ group.recentActivity }}</span>
+            </div>
+          </div>
+          <div class="group-arrow">
+            <ion-icon name="chevron-forward" color="medium"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Recent Activity -->
+  <ion-card class="activity-section">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="time"></ion-icon>
+        Recent Activity
+      </ion-card-title>
+      <ion-button fill="clear" size="small" (click)="viewAllActivity()">
+        See All
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let activity of recentActivities">
+          <div class="timeline-icon" [class]="activity.type">
+            <ion-icon [name]="getActivityIcon(activity.type)"></ion-icon>
+          </div>
+          <div class="timeline-content">
+            <div class="activity-header">
+              <h4 class="activity-title">{{ activity.title }}</h4>
+              <span class="activity-time">{{ activity.time }}</span>
+            </div>
+            <p class="activity-description">{{ activity.description }}</p>
+            <div class="activity-meta" *ngIf="activity.group">
+              <ion-badge color="primary" size="small">{{ activity.group }}</ion-badge>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- AI Features Section -->
+  <ion-card class="ai-section">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="sparkles" color="tertiary"></ion-icon>
+        AI Features
+      </ion-card-title>
+      <ion-badge color="tertiary" class="ai-badge">PRO</ion-badge>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="ai-features-grid">
+        <div class="ai-feature" (click)="analyzeNotes()">
+          <div class="feature-icon analyze">
+            <ion-icon name="analytics"></ion-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Analyze Notes</h3>
+            <p>AI-powered note processing and organization</p>
+            <div class="feature-status ready">
+              <ion-icon name="checkmark-circle"></ion-icon>
+              Ready to use
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-feature" (click)="findKnowledgeGaps()">
+          <div class="feature-icon gaps">
+            <ion-icon name="search"></ion-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Find Gaps</h3>
+            <p>Knowledge gap detection and recommendations</p>
+            <div class="feature-status ready">
+              <ion-icon name="checkmark-circle"></ion-icon>
+              Ready to use
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-feature" (click)="showSmartSuggestions()">
+          <div class="feature-icon suggestions">
+            <ion-icon name="bulb"></ion-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Smart Suggestions</h3>
+            <p>Personalized study recommendations</p>
+            <div class="feature-status processing">
+              <ion-icon name="time"></ion-icon>
+              Analyzing...
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-feature" (click)="generateMasterDoc()">
+          <div class="feature-icon master">
+            <ion-icon name="document-text"></ion-icon>
+          </div>
+          <div class="feature-content">
+            <h3>Master Document</h3>
+            <p>Consolidated notes from all groups</p>
+            <div class="feature-status pending">
+              <ion-icon name="alert-circle"></ion-icon>
+              Available soon
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Progress Summary -->
+      <div class="ai-progress-summary">
+        <div class="progress-header">
+          <h4>AI Study Analysis</h4>
+          <ion-badge color="success" *ngIf="analysisResults.completionPercentage > 0">{{ analysisResults.completionPercentage }}% Complete</ion-badge>
+          <ion-badge color="medium" *ngIf="analysisResults.completionPercentage === 0">Not Started</ion-badge>
+        </div>
+        <div class="progress-stats">
+          <div class="progress-stat">
+            <div class="stat-value">{{ analysisResults.notesAnalyzed }}</div>
+            <div class="stat-label">Notes Analyzed</div>
+          </div>
+          <div class="progress-stat">
+            <div class="stat-value">{{ analysisResults.gapsFound }}</div>
+            <div class="stat-label">Gaps Found</div>
+          </div>
+          <div class="progress-stat">
+            <div class="stat-value">{{ analysisResults.suggestionsCount }}</div>
+            <div class="stat-label">Suggestions</div>
+          </div>
+        </div>
+        <div class="analysis-status" *ngIf="isAnalyzing">
+          <ion-icon name="sync" class="spinning"></ion-icon>
+          <span>AI Analysis in progress...</span>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Study Motivation -->
+  <ion-card class="motivation-section">
+    <ion-card-content>
+      <div class="motivation-content">
+        <div class="quote-icon">
+          <ion-icon name="quote"></ion-icon>
+        </div>
+        <div class="quote-text">
+          <h3>Today's Study Motivation</h3>
+          <p>"The beautiful thing about learning is that no one can take it away from you."</p>
+          <div class="quote-author">- B.B. King</div>
+        </div>
+        <div class="study-streak">
+          <div class="streak-count">7</div>
+          <div class="streak-label">Day Streak</div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

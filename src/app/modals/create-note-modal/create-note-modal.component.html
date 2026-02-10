@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Create New Note</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Cancel</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="create-note-content">
+  <form (ngSubmit)="saveNote()">
+    <!-- Note Type Selection -->
+    <ion-item>
+      <ion-label>Note Type</ion-label>
+      <ion-select [(ngModel)]="note.type" name="type" placeholder="Select type">
+        <ion-select-option value="text">Text Note</ion-select-option>
+        <ion-select-option value="pdf">PDF Document</ion-select-option>
+        <ion-select-option value="image">Image</ion-select-option>
+        <ion-select-option value="voice">Voice Note</ion-select-option>
+        <ion-select-option value="video">Video</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Title Input -->
+    <ion-item>
+      <ion-label position="stacked">Title *</ion-label>
+      <ion-input
+        [(ngModel)]="note.title"
+        name="title"
+        placeholder="Enter note title"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <!-- Content Input (for text notes) -->
+    <ion-item *ngIf="note.type === 'text'">
+      <ion-label position="stacked">Content</ion-label>
+      <ion-textarea
+        [(ngModel)]="note.content"
+        name="content"
+        placeholder="Enter note content"
+        rows="6">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- File Upload (for non-text notes) -->
+    <ion-item *ngIf="note.type !== 'text'">
+      <ion-label position="stacked">File</ion-label>
+      <input type="file" accept="{{getFileAcceptType()}}" style="display: none;" #fileInput>
+      <ion-button fill="outline" (click)="fileInput.click()">
+        <ion-icon slot="start" name="document"></ion-icon>
+        Choose File
+      </ion-button>
+      <ion-note slot="helper" *ngIf="!note.fileName">Select a {{note.type}} file</ion-note>
+      <ion-note slot="helper" *ngIf="note.fileName">{{note.fileName}}</ion-note>
+    </ion-item>
+
+    <!-- Tags Section -->
+    <ion-item>
+      <ion-label position="stacked">Tags</ion-label>
+      <div class="tags-container">
+        <ion-chip *ngFor="let tag of note.tags" color="primary">
+          <ion-label>{{ tag }}</ion-label>
+          <ion-icon name="close" (click)="removeTag(tag)"></ion-icon>
+        </ion-chip>
+        <ion-input
+          [(ngModel)]="tagInput"
+          name="tagInput"
+          placeholder="Add tag"
+          (keydown.enter)="addTag(); $event.preventDefault()"
+          style="flex: 1;">
+        </ion-input>
+        <ion-button fill="clear" size="small" (click)="addTag()">
+          <ion-icon name="add"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-item>
+
+    <!-- Starred Toggle -->
+    <ion-item>
+      <ion-label>Star this note</ion-label>
+      <ion-toggle [(ngModel)]="note.starred" name="starred" slot="end"></ion-toggle>
+    </ion-item>
+
+    <!-- Save Button -->
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="!note.title?.trim()"
+      class="save-note-btn">
+      <ion-icon slot="start" name="save"></ion-icon>
+      Save Note
+    </ion-button>
+  </form>
+</ion-content>

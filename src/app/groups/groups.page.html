@@ -1,0 +1,305 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Groups</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="createGroup()" class="create-group-btn">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Create Group
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="groups-content">
+  <!-- Search Bar -->
+  <div class="search-section">
+    <ion-searchbar 
+      placeholder="Search groups by name, subject, or university..."
+      (ionInput)="searchGroups($event)"
+      class="group-search">
+    </ion-searchbar>
+  </div>
+
+  <!-- Segment Control -->
+  <ion-segment value="myGroups" (ionChange)="segmentChanged($event)" class="groups-segment">
+    <ion-segment-button value="myGroups">
+      <ion-icon name="people"></ion-icon>
+      <ion-label>My Groups</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="discover">
+      <ion-icon name="compass"></ion-icon>
+      <ion-label>Discover</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- My Groups Section -->
+  <div *ngIf="currentSegment === 'myGroups'" class="segment-content">
+    <!-- Quick Stats -->
+    <div class="stats-section">
+      <ion-card class="stat-card" (click)="filterByStatus('active')">
+        <ion-card-content>
+          <div class="stat-icon active">
+            <ion-icon name="flash"></ion-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-number">{{ getActiveGroupsCount() }}</div>
+            <div class="stat-label">Active</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card" (click)="filterByStatus('recent')">
+        <ion-card-content>
+          <div class="stat-icon recent">
+            <ion-icon name="time"></ion-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-number">{{ getRecentActivityCount() }}</div>
+            <div class="stat-label">Recent Activity</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card" (click)="showAllGroups()">
+        <ion-card-content>
+          <div class="stat-icon total">
+            <ion-icon name="albums"></ion-icon>
+          </div>
+          <div class="stat-info">
+            <div class="stat-number">{{ myGroups.length }}</div>
+            <div class="stat-label">Total Groups</div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="filter-section">
+      <ion-chip *ngFor="let subject of userSubjects" 
+                [outline]="activeFilter !== subject"
+                [color]="activeFilter === subject ? 'primary' : 'medium'"
+                (click)="filterBySubject(subject)">
+        <ion-label>{{ subject }}</ion-label>
+      </ion-chip>
+    </div>
+
+    <!-- Groups Grid -->
+    <div class="groups-grid">
+      <ion-card class="group-card" *ngFor="let group of filteredGroups" 
+                (click)="openGroup(group)" [class]="getGroupStatusClass(group)">
+        <div class="group-header">
+          <div class="group-avatar" [style.background]="group.color">
+            {{ group.name.charAt(0) }}
+            <div class="online-indicator" *ngIf="group.onlineCount && group.onlineCount > 0">
+              {{ group.onlineCount }}
+            </div>
+          </div>
+          <div class="group-info">
+            <h3 class="group-name">{{ group.name }}</h3>
+            <p class="group-subject">{{ group.subject }}</p>
+            <div class="group-meta">
+              <span class="member-count">
+                <ion-icon name="people"></ion-icon>
+                {{ group.memberCount }}
+              </span>
+              <span class="note-count">
+                <ion-icon name="document"></ion-icon>
+                {{ group.noteCount }}
+              </span>
+            </div>
+          </div>
+          <div class="group-privacy">
+            <ion-badge [color]="getPrivacyColor(group.privacy || 'public')" class="privacy-badge">
+              <ion-icon [name]="getPrivacyIcon(group.privacy || 'public')"></ion-icon>
+              {{ group.privacy }}
+            </ion-badge>
+          </div>
+        </div>
+
+        <ion-card-content class="group-content">
+          <p class="group-description">{{ group.description }}</p>
+
+          <!-- Recent Activity -->
+          <div class="recent-activity" *ngIf="group.recentActivity">
+            <div class="activity-item">
+              <ion-icon name="chatbubble" color="tertiary"></ion-icon>
+              <span class="activity-text">{{ group.recentActivity }}</span>
+              <span class="activity-time">{{ group.lastActivity }}</span>
+            </div>
+          </div>
+
+          <!-- Online Members -->
+          <div class="online-section" *ngIf="group.onlineMembers && group.onlineMembers.length > 0">
+            <div class="online-label">
+              <ion-icon name="radio-button-on" color="success"></ion-icon>
+              Online now:
+            </div>
+            <div class="online-members">
+              <div class="online-avatar" *ngFor="let member of group.onlineMembers"
+                   [style.background]="member.color" [title]="member.name">
+                {{ member.name.charAt(0) }}
+              </div>
+            </div>
+          </div>
+        </ion-card-content>
+
+        <ion-footer class="group-actions">
+          <ion-button fill="clear" size="small" (click)="quickAction($event, group, 'chat')" color="medium">
+            <ion-icon name="chatbubble"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" (click)="quickAction($event, group, 'notes')" color="tertiary">
+            <ion-icon name="add"></ion-icon>
+            Note
+          </ion-button>
+          <ion-button fill="clear" size="small" (click)="manageGroup($event, group)" color="primary">
+            <ion-icon name="ellipsis-horizontal"></ion-icon>
+          </ion-button>
+        </ion-footer>
+      </ion-card>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredGroups.length === 0">
+      <div class="empty-icon">
+        <ion-icon name="people-outline"></ion-icon>
+      </div>
+      <h3>No Groups Found</h3>
+      <p *ngIf="activeFilter">No groups match your current filter</p>
+      <p *ngIf="!activeFilter">You haven't joined any groups yet</p>
+      <ion-button (click)="createGroup()" color="primary">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Create Your First Group
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Discover Groups Section -->
+  <div *ngIf="currentSegment === 'discover'" class="segment-content">
+    <!-- Subject Categories -->
+    <div class="categories-section">
+      <h3>Browse by Subject</h3>
+      <div class="categories-grid">
+        <ion-card class="category-card" *ngFor="let category of popularCategories" 
+                  (click)="filterByCategory(category)"
+                  [class.active]="activeCategory === category.name">
+          <div class="category-icon" [style.background]="category.color">
+            <ion-icon [name]="category.icon"></ion-icon>
+          </div>
+          <ion-card-content>
+            <h4>{{ category.name }}</h4>
+            <p>{{ category.count }} groups</p>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Recommended Groups -->
+    <div class="recommended-section">
+      <div class="section-header">
+        <h3>Recommended for You</h3>
+        <ion-button fill="clear" size="small" (click)="refreshRecommendations()">
+          <ion-icon name="refresh"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="groups-grid">
+        <ion-card class="group-card discover-card" *ngFor="let group of discoveredGroups">
+          <div class="group-header">
+            <div class="group-avatar" [style.background]="group.color">
+              {{ group.name.charAt(0) }}
+            </div>
+            <div class="group-info">
+              <h3 class="group-name">{{ group.name }}</h3>
+              <p class="group-subject">{{ group.subject }}</p>
+              <p class="group-university">
+                <ion-icon name="business"></ion-icon>
+                {{ group.university }}
+              </p>
+            </div>
+            <ion-badge color="secondary" class="popularity-badge">
+              <ion-icon name="trending-up"></ion-icon>
+              {{ group.popularity }}
+            </ion-badge>
+          </div>
+
+          <ion-card-content class="group-content">
+            <p class="group-description">{{ group.description }}</p>
+
+            <div class="discover-stats">
+              <div class="stat">
+                <ion-icon name="people"></ion-icon>
+                <span>{{ group.memberCount }} members</span>
+              </div>
+              <div class="stat">
+                <ion-icon name="document"></ion-icon>
+                <span>{{ group.noteCount }} notes</span>
+              </div>
+              <div class="stat">
+                <ion-icon name="chatbubble"></ion-icon>
+                <span>{{ group.discussionCount }} discussions</span>
+              </div>
+            </div>
+
+            <div class="discover-tags">
+              <ion-chip *ngFor="let tag of group.tags" size="small" color="medium" outline="true">
+                <ion-label>{{ tag }}</ion-label>
+              </ion-chip>
+            </div>
+          </ion-card-content>
+
+          <ion-footer class="discover-actions">
+            <ion-button fill="outline" size="small" (click)="previewGroup(group)" color="medium">
+              <ion-icon name="eye"></ion-icon>
+              Preview
+            </ion-button>
+            <ion-button fill="solid" size="small" (click)="requestJoin(group)" color="primary">
+              <ion-icon name="person-add"></ion-icon>
+              Join Group
+            </ion-button>
+          </ion-footer>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- Trending Groups -->
+    <div class="trending-section" *ngIf="trendingGroups.length > 0">
+      <div class="section-header">
+        <h3>Trending Now</h3>
+        <ion-badge color="danger">Hot</ion-badge>
+      </div>
+
+      <ion-list lines="none">
+        <ion-item *ngFor="let group of trendingGroups" class="trending-item">
+          <div class="trending-rank" slot="start">
+            #{{ group.rank }}
+          </div>
+          <ion-label (click)="previewGroup(group)">
+            <h3>{{ group.name }}</h3>
+            <p>{{ group.subject }} • {{ group.university }}</p>
+          </ion-label>
+          <div slot="end" class="trending-stats">
+            <ion-badge color="secondary">+{{ group.dailyGrowth }} today</ion-badge>
+          </div>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="createGroup()" class="fab-button">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button (click)="createGroup()" color="primary">
+        <ion-icon name="people"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="quickCreateNote()" color="tertiary">
+        <ion-icon name="document"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button (click)="inviteToGroup()" color="secondary">
+        <ion-icon name="person-add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,178 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/groups"></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="group">{{ group.name }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="manageGroup()">
+        <ion-icon name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="group-details-content">
+  <!-- Group Header -->
+  <div class="group-header" *ngIf="group">
+    <div class="group-avatar-large" [style.background]="group.color">
+      {{ group.name.charAt(0) }}
+    </div>
+    <div class="group-info">
+      <h1 class="group-title">{{ group.name }}</h1>
+      <p class="group-subject">{{ group.subject }}</p>
+      <div class="group-stats">
+        <span class="stat">
+          <ion-icon name="people"></ion-icon>
+          {{ group.memberCount }} members
+        </span>
+        <span class="stat">
+          <ion-icon name="document"></ion-icon>
+          {{ group.noteCount }} notes
+        </span>
+        <span class="stat" *ngIf="group.onlineCount">
+          <ion-icon name="radio-button-on" color="success"></ion-icon>
+          {{ group.onlineCount }} online
+        </span>
+      </div>
+    </div>
+    <div class="group-privacy">
+      <ion-badge [color]="group.privacy === 'private' ? 'primary' : 'success'">
+        <ion-icon [name]="group.privacy === 'private' ? 'lock-closed' : 'globe'"></ion-icon>
+        {{ group.privacy }}
+      </ion-badge>
+    </div>
+  </div>
+
+  <!-- Group Description -->
+  <div class="group-description" *ngIf="group?.description">
+    <p>{{ group?.description }}</p>
+  </div>
+
+  <!-- Segment Control -->
+  <ion-segment value="overview" (ionChange)="segmentChanged($event)" class="group-segment">
+    <ion-segment-button value="overview">
+      <ion-icon name="information-circle"></ion-icon>
+      <ion-label>Overview</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="notes">
+      <ion-icon name="document"></ion-icon>
+      <ion-label>Notes</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="discussions">
+      <ion-icon name="chatbubble"></ion-icon>
+      <ion-label>Discussions</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="members">
+      <ion-icon name="people"></ion-icon>
+      <ion-label>Members</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Overview Section -->
+  <div *ngIf="currentSegment === 'overview'" class="segment-content">
+    <!-- Recent Activity -->
+    <div class="activity-section">
+      <h3>Recent Activity</h3>
+      <ion-list lines="none">
+        <ion-item *ngFor="let discussion of recentDiscussions.slice(0, 3)">
+          <ion-icon name="chatbubble" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h3>{{ discussion.title }}</h3>
+            <p>{{ discussion.author }} • {{ discussion.replies }} replies • {{ discussion.lastActivity }}</p>
+          </ion-label>
+          <ion-button fill="clear" slot="end" (click)="openDiscussion(discussion)">
+            <ion-icon name="chevron-forward"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <ion-button expand="block" (click)="addNote()" color="primary">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Add Note
+      </ion-button>
+      <ion-button expand="block" (click)="startDiscussion()" color="secondary">
+        <ion-icon slot="start" name="chatbubble"></ion-icon>
+        Start Discussion
+      </ion-button>
+      <ion-button expand="block" (click)="inviteMembers()" color="tertiary">
+        <ion-icon slot="start" name="person-add"></ion-icon>
+        Invite Members
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Notes Section -->
+  <div *ngIf="currentSegment === 'notes'" class="segment-content">
+    <div class="notes-list">
+      <ion-card *ngFor="let note of groupNotes" class="note-card" (click)="openNote(note)">
+        <ion-card-content>
+          <div class="note-header">
+            <div class="note-icon">
+              <ion-icon [name]="note.type === 'pdf' ? 'document' : note.type === 'doc' ? 'document-text' : 'document'"></ion-icon>
+            </div>
+            <div class="note-info">
+              <h3>{{ note.title }}</h3>
+              <p>{{ note.author }} • {{ note.date }}</p>
+            </div>
+            <ion-button fill="clear" slot="end">
+              <ion-icon name="chevron-forward"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <ion-button expand="block" (click)="addNote()" color="primary" class="add-note-btn">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Add New Note
+    </ion-button>
+  </div>
+
+  <!-- Discussions Section -->
+  <div *ngIf="currentSegment === 'discussions'" class="segment-content">
+    <div class="discussions-list">
+      <ion-card *ngFor="let discussion of recentDiscussions" class="discussion-card" (click)="openDiscussion(discussion)">
+        <ion-card-content>
+          <h3>{{ discussion.title }}</h3>
+          <div class="discussion-meta">
+            <span>{{ discussion.author }}</span>
+            <span>{{ discussion.replies }} replies</span>
+            <span>{{ discussion.lastActivity }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <ion-button expand="block" (click)="startDiscussion()" color="secondary" class="start-discussion-btn">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Start New Discussion
+    </ion-button>
+  </div>
+
+  <!-- Members Section -->
+  <div *ngIf="currentSegment === 'members'" class="segment-content">
+    <div class="members-list">
+      <ion-item *ngFor="let member of groupMembers" (click)="viewMemberProfile(member)">
+        <div class="member-avatar" slot="start" [style.background]="member.avatar">
+          {{ member.name.charAt(0) }}
+        </div>
+        <ion-label>
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="member.online ? 'success' : 'medium'">
+          {{ member.online ? 'Online' : 'Offline' }}
+        </ion-badge>
+      </ion-item>
+    </div>
+
+    <ion-button expand="block" (click)="inviteMembers()" color="tertiary" class="invite-members-btn">
+      <ion-icon slot="start" name="person-add"></ion-icon>
+      Invite New Members
+    </ion-button>
+  </div>
+</ion-content>

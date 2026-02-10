@@ -1,0 +1,395 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content">
+  <!-- User Profile Header -->
+  <div class="user-header">
+    <div class="avatar-section">
+      <div class="profile-avatar">
+        <img src="assets/images/profile.jpg" alt="Profile" />
+        <ion-fab-button class="edit-avatar-btn" size="small" (click)="changeProfilePicture()">
+          <ion-icon name="camera"></ion-icon>
+        </ion-fab-button>
+      </div>
+      <div class="user-info">
+        <h2 class="user-name">Bernard Jay Panillo</h2>
+        <p class="user-email">Panillo.Bernard@gmail.com</p>
+        <div class="premium-badge">Premium Member</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Management Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="person-circle" color="primary"></ion-icon>
+        Profile Management
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Personal Information</h3>
+          <p>Name, profile picture, bio</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="school-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Academic Profile</h3>
+          <p>University, major, year, courses</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="mail-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Contact Information</h3>
+          <p>Email, phone (optional)</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="shield-checkmark-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Privacy Settings</h3>
+          <p>Control visibility of profile information</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Study Preferences Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="book-outline" color="secondary"></ion-icon>
+        Study Preferences
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="settings-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Default Behaviors</h3>
+          <p>Auto-join settings, default note types</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="true" color="secondary"></ion-toggle>
+      </ion-item>
+
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="notifications-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Study Reminders</h3>
+          <p>Customizable study session reminders</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="true" color="secondary"></ion-toggle>
+      </ion-item>
+
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="eye-off-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Focus Mode</h3>
+          <p>Distraction-free study settings</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="false" color="secondary"></ion-toggle>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="flag-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Learning Goals</h3>
+          <p>Set and track academic objectives</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Notification Settings Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="notifications" color="tertiary"></ion-icon>
+        Notification Settings
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="people-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Group Notifications</h3>
+          <p>New notes, members, discussions</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="true" color="tertiary"></ion-toggle>
+      </ion-item>
+
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="sparkles-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>AI Alerts</h3>
+          <p>Master document ready, knowledge gaps found</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="true" color="tertiary"></ion-toggle>
+      </ion-item>
+
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="timer-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Study Reminders</h3>
+          <p>Daily/weekly study goals</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="true" color="tertiary"></ion-toggle>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="mail-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Push/Email Controls</h3>
+          <p>Customize notification channels</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Account Management Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="key" color="primary"></ion-icon>
+        Account Management
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="lock-closed-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Email & Password</h3>
+          <p>Change login credentials</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="link-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Connected Accounts</h3>
+          <p>Link with university accounts</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="cloud-upload-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Data & Storage</h3>
+          <p>2.4 GB of 5 GB used</p>
+          <div class="storage-container">
+            <div class="storage-bar">
+              <div class="storage-progress"></div>
+            </div>
+            <div class="storage-text">2.4 GB / 5 GB</div>
+          </div>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item" color="danger">
+        <ion-icon slot="start" name="trash-outline" color="danger"></ion-icon>
+        <ion-label color="danger">
+          <h3>Account Deletion</h3>
+          <p>Permanent account removal</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- App Preferences Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="phone-portrait" color="secondary"></ion-icon>
+        App Preferences
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="contrast-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Theme Settings</h3>
+          <p>Light/dark mode, accent colors</p>
+        </ion-label>
+        <ion-note slot="end">Light</ion-note>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="language-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Language & Region</h3>
+          <p>Multi-language support</p>
+        </ion-label>
+        <ion-note slot="end">English</ion-note>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="accessibility-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Accessibility</h3>
+          <p>Text size, screen reader support</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item class="settings-item">
+        <ion-icon slot="start" name="cloud-offline-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Offline Mode</h3>
+          <p>Configure offline capabilities</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="true" color="secondary"></ion-toggle>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Study Analytics Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="analytics" color="tertiary"></ion-icon>
+        Study Analytics
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="bar-chart-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Progress Tracking</h3>
+          <p>Study time, note count, quiz performance</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="trophy-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Achievement System</h3>
+          <p>Badges and milestones</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="bulb-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Learning Insights</h3>
+          <p>Study pattern analysis</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="download-outline" color="tertiary"></ion-icon>
+        <ion-label>
+          <h3>Export Data</h3>
+          <p>Download personal study analytics</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Help & Support Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="help-buoy" color="primary"></ion-icon>
+        Help & Support
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="play-circle-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Tutorials</h3>
+          <p>In-app guidance for features</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="document-text-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>FAQ Section</h3>
+          <p>Common questions and answers</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="headset-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Contact Support</h3>
+          <p>Direct help requests</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="chatbubble-ellipses-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h3>Feedback System</h3>
+          <p>Feature requests and bug reports</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- About & Legal Section -->
+  <ion-card class="settings-section">
+    <ion-card-header class="section-header">
+      <ion-card-title>
+        <ion-icon name="information-circle" color="secondary"></ion-icon>
+        About & Legal
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="section-content">
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="phone-portrait-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>App Information</h3>
+          <p>Version, credits, licenses</p>
+        </ion-label>
+        <ion-note slot="end">v2.4.1</ion-note>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="document-lock-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Terms of Service</h3>
+          <p>Usage agreements</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="shield-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Privacy Policy</h3>
+          <p>Data handling information</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item button detail="true" class="settings-item">
+        <ion-icon slot="start" name="code-slash-outline" color="secondary"></ion-icon>
+        <ion-label>
+          <h3>Open Source Credits</h3>
+          <p>Third-party libraries used</p>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Logout Button -->
+  <ion-button expand="block" color="danger" fill="outline" class="logout-button" (click)="logout()">
+    <ion-icon slot="start" name="log-out-outline"></ion-icon>
+    Logout
+  </ion-button>
+
+  <!-- App Version Footer -->
+  <div class="app-version">
+    StudySync Pro v2.4.1 • © 2024 All rights reserved
+  </div>
+</ion-content>

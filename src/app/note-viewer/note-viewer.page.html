@@ -1,0 +1,123 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ note?.title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleEdit()" *ngIf="!isEditing">
+        <ion-icon slot="icon-only" name="create"></ion-icon>
+      </ion-button>
+      <ion-button (click)="saveNote()" *ngIf="isEditing" color="primary">
+        <ion-icon slot="icon-only" name="checkmark"></ion-icon>
+      </ion-button>
+      <ion-button (click)="deleteNote()" color="danger">
+        <ion-icon slot="icon-only" name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="note-viewer-content">
+  <div class="note-container" *ngIf="note">
+    <!-- Note Header -->
+    <div class="note-header">
+      <div class="note-type-indicator" [class]="note.type">
+        <ion-icon [name]="getNoteTypeIcon(note.type)"></ion-icon>
+      </div>
+      <div class="note-meta">
+        <div class="note-date">{{ note.date }}</div>
+        <div class="note-type">{{ note.type | titlecase }}</div>
+      </div>
+    </div>
+
+    <!-- Note Title -->
+    <div class="note-title-section">
+      <ion-input
+        *ngIf="isEditing"
+        [(ngModel)]="note.title"
+        placeholder="Note Title"
+        class="note-title-input">
+      </ion-input>
+      <h1 *ngIf="!isEditing" class="note-title">{{ note.title }}</h1>
+    </div>
+
+    <!-- Note Tags -->
+    <div class="note-tags" *ngIf="note.tags && note.tags.length > 0">
+      <ion-chip *ngFor="let tag of note.tags" size="small" color="tertiary">
+        <ion-label>{{ tag }}</ion-label>
+      </ion-chip>
+    </div>
+
+    <!-- Note Content -->
+    <div class="note-content-section">
+      <ion-textarea
+        *ngIf="isEditing"
+        [(ngModel)]="note.content"
+        placeholder="Note content..."
+        rows="10"
+        class="note-content-input">
+      </ion-textarea>
+      <div *ngIf="!isEditing" class="note-content" [innerHTML]="note.content"></div>
+    </div>
+
+    <!-- Note Stats -->
+    <div class="note-stats">
+      <div class="stat">
+        <ion-icon name="document-text"></ion-icon>
+        <span>{{ note.wordCount }} words</span>
+      </div>
+      <div class="stat" *ngIf="note.aiScore">
+        <ion-icon name="sparkles"></ion-icon>
+        <span>AI Score: {{ note.aiScore }}%</span>
+      </div>
+      <div class="stat" *ngIf="note.starred">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <span>Starred</span>
+      </div>
+    </div>
+
+    <!-- File Preview (for non-text notes) -->
+    <div class="file-preview" *ngIf="note.fileUrl && note.type !== 'text'">
+      <div class="file-info">
+        <ion-icon [name]="getNoteTypeIcon(note.type)" size="large"></ion-icon>
+        <div class="file-details">
+          <h4>{{ note.fileName }}</h4>
+          <p *ngIf="note.fileSize">{{ note.fileSize | number }} bytes</p>
+        </div>
+      </div>
+      <ion-button fill="outline" (click)="openFile()">
+        <ion-icon slot="start" name="eye"></ion-icon>
+        View File
+      </ion-button>
+    </div>
+
+    <!-- Collaborators (for group notes) -->
+    <div class="collaborators-section" *ngIf="note.collaborators && note.collaborators.length > 0">
+      <h3>Collaborators</h3>
+      <div class="collaborators-list">
+        <div class="collaborator-item" *ngFor="let user of note.collaborators">
+          <div class="collaborator-avatar" [style.background]="user.color">
+            {{ user.name.charAt(0) }}
+          </div>
+          <span class="collaborator-name">{{ user.name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Note Not Found -->
+  <div class="note-not-found" *ngIf="!note">
+    <div class="not-found-icon">
+      <ion-icon name="document"></ion-icon>
+    </div>
+    <h3>Note Not Found</h3>
+    <p>The note you're looking for doesn't exist or has been deleted.</p>
+    <ion-button (click)="goBack()" color="primary">
+      <ion-icon slot="start" name="arrow-back"></ion-icon>
+      Go Back
+    </ion-button>
+  </div>
+</ion-content>

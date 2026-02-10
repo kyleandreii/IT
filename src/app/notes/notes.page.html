@@ -1,0 +1,283 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Notes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="presentCreateActionSheet()" class="create-note-btn">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="notes-content">
+  <!-- Search and Filter Bar -->
+  <div class="search-filter-section">
+    <ion-searchbar
+      placeholder="Search notes by title, content, or tags..."
+      (ionInput)="searchNotes($event)"
+      class="notes-search">
+    </ion-searchbar>
+
+    <div class="filter-controls">
+      <ion-segment value="all" (ionChange)="filterChanged($event)" class="view-segment">
+        <ion-segment-button value="all">
+          <ion-label>All Notes</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="personal">
+          <ion-label>Personal</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="groups">
+          <ion-label>Groups</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-button fill="outline" size="small" (click)="openFilters()" class="filter-btn">
+        <ion-icon slot="start" name="filter"></ion-icon>
+        Filter
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats-section">
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon personal">
+          <ion-icon name="document"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">{{ personalNotes.length }}</div>
+          <div class="stat-label">Personal Notes</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon groups">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">{{ groupNotes.length }}</div>
+          <div class="stat-label">Group Notes</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon recent">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Recent</div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sort and View Options -->
+  <div class="sort-section">
+    <div class="sort-options">
+      <ion-chip [outline]="sortBy !== 'date'" (click)="setSort('date')"
+                [color]="sortBy === 'date' ? 'primary' : 'medium'">
+        <ion-label>By Date</ion-label>
+      </ion-chip>
+      <ion-chip [outline]="sortBy !== 'title'" (click)="setSort('title')"
+                [color]="sortBy === 'title' ? 'primary' : 'medium'">
+        <ion-label>By Title</ion-label>
+      </ion-chip>
+      <ion-chip [outline]="sortBy !== 'group'" (click)="setSort('group')"
+                [color]="sortBy === 'group' ? 'primary' : 'medium'">
+        <ion-label>By Group</ion-label>
+      </ion-chip>
+    </div>
+
+    <ion-button fill="clear" size="small" (click)="toggleView()" class="view-toggle">
+      <ion-icon [name]="isGridView ? 'list' : 'grid'"></ion-icon>
+      <ion-label>{{ isGridView ? 'List' : 'Grid' }} View</ion-label>
+    </ion-button>
+  </div>
+
+  <!-- Notes Grid/List View -->
+  <div [class.grid-view]="isGridView" [class.list-view]="!isGridView" class="notes-container">
+    <!-- Personal Notes Section -->
+    <div class="section-header" *ngIf="personalNotes.length > 0">
+      <h3>Personal Notes</h3>
+      <ion-badge color="primary">{{ personalNotes.length }}</ion-badge>
+    </div>
+
+    <div class="notes-grid" *ngIf="isGridView">
+      <ion-card class="note-card" *ngFor="let note of personalNotes" (click)="openNote(note)">
+        <div class="note-type-indicator" [class]="note.type"></div>
+
+        <div class="note-header">
+          <div class="note-title-section">
+            <h4 class="note-title">{{ note.title }}</h4>
+            <p class="note-preview">{{ note.preview }}</p>
+          </div>
+          <div class="note-actions">
+            <ion-button fill="clear" size="small" (click)="quickAction($event, note, 'star')">
+              <ion-icon [name]="note.starred ? 'star' : 'star-outline'"
+                       [color]="note.starred ? 'warning' : 'medium'"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <ion-card-content class="note-content">
+          <div class="note-meta">
+            <div class="note-tags">
+              <ion-chip *ngFor="let tag of note.tags" size="small" color="tertiary">
+                <ion-label>{{ tag }}</ion-label>
+              </ion-chip>
+            </div>
+            <div class="note-date">{{ note.date }}</div>
+          </div>
+
+          <div class="note-stats">
+            <div class="stat">
+              <ion-icon name="document-text"></ion-icon>
+              <span>{{ note.wordCount }} words</span>
+            </div>
+            <div class="stat" *ngIf="note.aiScore">
+              <ion-icon name="sparkles"></ion-icon>
+              <span>AI Score: {{ note.aiScore }}%</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- List View for Personal Notes -->
+    <ion-list *ngIf="!isGridView" lines="none">
+      <ion-item *ngFor="let note of personalNotes" class="note-list-item" (click)="openNote(note)">
+        <div class="note-type-icon" [class]="note.type" slot="start">
+          <ion-icon [name]="getNoteTypeIcon(note.type)"></ion-icon>
+        </div>
+
+        <ion-label>
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.preview }}</p>
+          <div class="note-tags-list">
+            <ion-badge *ngFor="let tag of note.tags" color="tertiary" size="small">{{ tag }}</ion-badge>
+          </div>
+        </ion-label>
+
+        <div class="note-meta-list" slot="end">
+          <div class="note-date">{{ note.date }}</div>
+          <div class="note-actions-list">
+            <ion-button fill="clear" size="small" (click)="quickAction($event, note, 'star')">
+              <ion-icon [name]="note.starred ? 'star' : 'star-outline'"
+                       [color]="note.starred ? 'warning' : 'medium'"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </ion-item>
+    </ion-list>
+
+    <!-- Group Notes Section -->
+    <div class="section-header" *ngIf="groupNotes.length > 0">
+      <h3>Group Notes</h3>
+      <ion-badge color="secondary">{{ groupNotes.length }}</ion-badge>
+    </div>
+
+    <div class="notes-grid" *ngIf="isGridView">
+      <ion-card class="note-card group-note" *ngFor="let note of groupNotes" (click)="openNote(note)">
+        <div class="note-type-indicator" [class]="note.type"></div>
+
+        <div class="note-header">
+          <div class="note-title-section">
+            <h4 class="note-title">{{ note.title }}</h4>
+            <p class="note-preview">{{ note.preview }}</p>
+            <div class="note-group">
+              <ion-icon name="people"></ion-icon>
+              <span>{{ note.groupId }}</span>
+            </div>
+          </div>
+          <div class="note-actions">
+            <ion-button fill="clear" size="small" (click)="quickAction($event, note, 'star')">
+              <ion-icon [name]="note.starred ? 'star' : 'star-outline'"
+                       [color]="note.starred ? 'warning' : 'medium'"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <ion-card-content class="note-content">
+          <div class="note-meta">
+            <div class="note-tags">
+              <ion-chip *ngFor="let tag of note.tags" size="small" color="secondary">
+                <ion-label>{{ tag }}</ion-label>
+              </ion-chip>
+            </div>
+            <div class="note-date">{{ note.date }}</div>
+          </div>
+
+          <div class="collaboration-info" *ngIf="note.collaborators && note.collaborators.length > 0">
+            <div class="collaborators">
+              <div class="collaborator-avatar" *ngFor="let user of note.collaborators"
+                   [style.background]="user.color">
+                {{ user.name.charAt(0) }}
+              </div>
+            </div>
+            <span class="collaborator-count" *ngIf="note.collaborators.length > 3">
+              +{{ note.collaborators.length - 3 }} more
+            </span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- List View for Group Notes -->
+    <ion-list *ngIf="!isGridView" lines="none">
+      <ion-item *ngFor="let note of groupNotes" class="note-list-item group-note" (click)="openNote(note)">
+        <div class="note-type-icon" [class]="note.type" slot="start">
+          <ion-icon [name]="getNoteTypeIcon(note.type)"></ion-icon>
+        </div>
+
+        <ion-label>
+          <h3>{{ note.title }}</h3>
+          <p>{{ note.preview }}</p>
+          <div class="note-info-list">
+            <ion-badge color="secondary" size="small">{{ note.groupId }}</ion-badge>
+            <div class="note-tags-list">
+              <ion-badge *ngFor="let tag of note.tags" color="secondary" size="small">{{ tag }}</ion-badge>
+            </div>
+          </div>
+        </ion-label>
+
+        <div class="note-meta-list" slot="end">
+          <div class="note-date">{{ note.date }}</div>
+          <div class="collaboration-info-list" *ngIf="note.collaborators && note.collaborators.length > 0">
+            <div class="collaborators-mini">
+              <div class="collaborator-avatar-mini" *ngFor="let user of note.collaborators.slice(0, 2)"
+                   [style.background]="user.color">
+                {{ user.name.charAt(0) }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="personalNotes.length === 0 && groupNotes.length === 0">
+    <div class="empty-icon">
+      <ion-icon name="document"></ion-icon>
+    </div>
+    <h3>No Notes Yet</h3>
+    <p>Create your first note to get started with organized studying</p>
+    <ion-button (click)="presentCreateActionSheet()" color="tertiary">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Create Note
+    </ion-button>
+  </div>
+
+  <!-- Floating Action Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="presentCreateActionSheet()" class="fab-button">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

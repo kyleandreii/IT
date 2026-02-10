@@ -1,0 +1,221 @@
+.quiz-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.question-counter {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.question-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.question-text {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.options-container {
+  ion-item {
+    --border-radius: 8px;
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    margin-bottom: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+
+    &:hover {
+      background: #e9ecef;
+    }
+
+    ion-radio {
+      --color-checked: #4361ee;
+    }
+
+    ion-label {
+      font-size: 16px;
+      line-height: 1.4;
+    }
+  }
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+
+  ion-button {
+    flex: 1;
+    --border-radius: 8px;
+    font-weight: 500;
+  }
+}
+
+.results-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.results-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.score-display {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 16px;
+  color: white;
+  font-weight: bold;
+}
+
+.score-number {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.score-text {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.score-message {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.question-review {
+  margin-bottom: 32px;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #333;
+  }
+}
+
+.question-item {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #f8f9fa;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  .question-number {
+    font-weight: 600;
+    color: #4361ee;
+  }
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.question-text {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.answer-info {
+  font-size: 14px;
+}
+
+.your-answer {
+  margin-bottom: 4px;
+
+  &.correct {
+    color: #28a745;
+    font-weight: 500;
+  }
+}
+
+.correct-answer {
+  color: #dc3545;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.explanation {
+  color: #666;
+  font-style: italic;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e9ecef;
+}
+
+.results-actions {
+  display: flex;
+  gap: 16px;
+
+  ion-button {
+    flex: 1;
+    --border-radius: 8px;
+    font-weight: 500;
+  }
+}
+
+// Score color based on percentage
+:host ::ng-deep .score-circle {
+  &[style*="background: conic-gradient"] {
+    background: conic-gradient(#28a745 0% 90%, #ffc107 90% 100%);
+  }
+}
+
+.score-circle {
+  &[style*="background: #28a745"] {
+    background: #28a745; // Excellent (90%+)
+  }
+
+  &[style*="background: #20c997"] {
+    background: #20c997; // Great (80-89%)
+  }
+
+  &[style*="background: #17a2b8"] {
+    background: #17a2b8; // Good (70-79%)
+  }
+
+  &[style*="background: #ffc107"] {
+    background: #ffc107; // Okay (60-69%)
+  }
+
+  &[style*="background: #dc3545"] {
+    background: #dc3545; // Needs improvement (<60%)
+  }
+}
